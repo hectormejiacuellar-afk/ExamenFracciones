@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🎯 Matemáticas en Juego - Práctica</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            color: #333;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 600px;
+            padding: 25px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h1 {
+            text-align: center;
+            color: #5a67d8;
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            margin-bottom: 25px;
+            font-size: 1rem;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .btn {
+            padding: 18px 20px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #f7fafc;
+            color: #4a5568;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+            color: white;
+        }
+        
+        .btn:active {
+            transform: scale(0.96);
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.5s;
+            border-radius: 5px;
+        }
+        
+        .question-box {
+            background: #f7fafc;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .fraction-display {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 5px;
+            font-size: 1.3rem;
+        }
+        
+        .fraction-display .num {
+            border-bottom: 2px solid #333;
+            padding: 0 5px;
+        }
+        
+        .fraction-display .den {
+            padding: 0 5px;
+        }
+        
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        
+        .option-btn {
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            background: white;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+        }
+        
+        .option-btn:hover {
+            border-color: #667eea;
+            background: #f7fafc;
+        }
+        
+        .option-btn.correct {
+            background: #c6f6d5;
+            border-color: #48bb78;
+            color: #22543d;
+        }
+        
+        .option-btn.wrong {
+            background: #fed7d7;
+            border-color: #f56565;
+            color: #742a2a;
+        }
+        
+        .option-btn.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+        
+        .feedback {
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 15px;
+            font-size: 1rem;
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .feedback.correct {
+            background: #c6f6d5;
+            color: #22543d;
+            display: block;
+        }
+        
+        .feedback.wrong {
+            background: #fed7d7;
+            color: #742a2a;
+            display: block;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            color: #4a5568;
+        }
+        
+        .score-board {
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2.5rem;
+            font-weight: bold;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .score-circle span {
+            font-size: 0.9rem;
+            font-weight: normal;
+            opacity: 0.9;
+        }
+        
+        .topic-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #e6fffa;
+            color: #234e52;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .input-answer {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .input-answer:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .math-expression {
+            font-family: 'Courier New', monospace;
+            font-size: 1.3rem;
+            background: #edf2f7;
+            padding: 10px 15px;
+            border-radius: 8px;
+            display: inline-block;
+            margin: 5px 0;
+        }
+        
+        .info-box {
+            background: #ebf8ff;
+            border-left: 4px solid #4299e1;
+            padding: 15px;
+            border-radius: 0 12px 12px 0;
+            margin: 15px 0;
+            font-size: 0.95rem;
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px 15px;
+                border-radius: 15px;
+            }
+            h1 { font-size: 1.5rem; }
+            .question-text { font-size: 1.1rem; }
+            .btn { padding: 16px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="app">
+    <!-- Pantalla de Inicio -->
+    <div id="screen-home">
+        <h1>🎯 Matemáticas en Juego</h1>
+        <p class="subtitle">¡Practica y domina las fracciones!</p>
+        
+        <div class="menu-grid">
+            <button class="btn btn-primary" onclick="startExam('full')">
+                📋 Examen Completo (20 preguntas)
+            </button>
+            <button class="btn btn-secondary" onclick="startExam('quick')">
+                ⚡ Examen Rápido (10 preguntas)
+            </button>
+            <button class="btn btn-secondary" onclick="startExam('fractions')">
+                🔢 Solo Fracciones
+            </button>
+            <button class="btn btn-secondary" onclick="startExam('theory')">
+                📚 Solo Teoría
+            </button>
+            <button class="btn btn-secondary" onclick="startExam('simplify')">
+                ✂️ Solo Simplificación
+            </button>
+            <button class="btn btn-secondary" onclick="startExam('hierarchy')">
+                🧮 Jerarquía de Operaciones
+            </button>
+        </div>
+        
+        <div class="info-box">
+            💡 <strong>Consejo:</strong> Cada examen es diferente. Las preguntas y números cambian cada vez que juegas. ¡Nunca será igual!
+        </div>
+    </div>
+
+    <!-- Pantalla de Examen -->
+    <div id="screen-exam" class="hidden">
+        <div class="stats">
+            <span id="question-counter">Pregunta 1/10</span>
+            <span id="score-display">⭐ 0</span>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress-bar" style="width: 0%"></div>
+        </div>
+        
+        <div class="question-box">
+            <div class="topic-tag" id="topic-tag">Tema</div>
+            <div class="question-text" id="question-text">Cargando...</div>
+            <div id="question-extra"></div>
+        </div>
+        
+        <div id="options-container" class="options-grid"></div>
+        <div id="input-container" class="hidden">
+            <input type="text" id="text-answer" class="input-answer" placeholder="Escribe tu respuesta aquí...">
+            <button class="btn btn-primary" onclick="checkTextAnswer()">✅ Verificar</button>
+        </div>
+        
+        <div id="feedback" class="feedback"></div>
+        
+        <button class="btn btn-success hidden" id="next-btn" onclick="nextQuestion()" style="margin-top: 15px;">
+            Siguiente ➡️
+        </button>
+    </div>
+
+    <!-- Pantalla de Resultados -->
+    <div id="screen-results" class="hidden">
+        <div class="score-board">
+            <div class="score-circle">
+                <span id="final-score">0/0</span>
+                <span>aciertos</span>
+            </div>
+            <h2 id="result-message">¡Buen trabajo!</h2>
+            <p id="result-details" style="margin: 15px 0; color: #4a5568;"></p>
+            
+            <div style="margin-top: 25px;">
+                <button class="btn btn-primary" onclick="startExam(lastExamType)" style="margin-bottom: 10px;">
+                    🔄 Nuevo Examen (diferente)
+                </button>
+                <button class="btn btn-secondary" onclick="goHome()">
+                    🏠 Menú Principal
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// ==================== UTILIDADES MATEMÁTICAS ====================
+function gcd(a, b) {
+    a = Math.abs(a);
+    b = Math.abs(b);
+    while (b) { [a, b] = [b, a % b]; }
+    return a;
+}
+
+function lcm(a, b) {
+    return Math.abs(a * b) / gcd(a, b);
+}
+
+function simplifyFraction(num, den) {
+    if (den === 0) return null;
+    const g = gcd(num, den);
+    return { num: num / g, den: den / g };
+}
+
+function formatFraction(num, den) {
+    return `<span class="fraction-display"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+}
+
+function randomInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function shuffleArray(array) {
+    const arr = [...array];
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+// ==================== GENERADORES DE PREGUNTAS ====================
+
+// 1. Jerarquía de operaciones
+function generateHierarchyQuestion() {
+    const patterns = [
+        () => {
+            const a = randomInt(2, 10), b = randomInt(2, 5), c = randomInt(2, 10);
+            const expr = `${a} + ${b} × ${c}`;
+            const ans = a + b * c;
+            return { text: `Resuelve respetando la jerarquía: <span class="math-expression">${expr}</span>`, answer: ans, options: generateOptions(ans, 15) };
+        },
+        () => {
+            const a = randomInt(10, 20), b = randomInt(2, 5), c = randomInt(2, 5);
+            const expr = `${a} - ${b} × ${c}`;
+            const ans = a - b * c;
+            return { text: `Resuelve: <span class="math-expression">${expr}</span>`, answer: ans, options: generateOptions(ans, 15) };
+        },
+        () => {
+            const a = randomInt(2, 10), b = randomInt(2, 10), c = randomInt(2, 5);
+            const expr = `(${a} + ${b}) × ${c}`;
+            const ans = (a + b) * c;
+            return { text: `Resuelve con paréntesis: <span class="math-expression">${expr}</span>`, answer: ans, options: generateOptions(ans, 20) };
+        },
+        () => {
+            const a = randomInt(20, 50), b = randomInt(2, 10), c = randomInt(2, 5);
+            const expr = `${a} + ${b} - ${c} × 2`;
+            const ans = a + b - c * 2;
+            return { text: `Resuelve paso a paso: <span class="math-expression">${expr}</span>`, answer: ans, options: generateOptions(ans, 20) };
+        },
+        () => {
+            const a = randomInt(2, 10), b = randomInt(2, 10), c = randomInt(2, 10);
+            const expr = `${a} × ${b} + ${c} × 2`;
+            const ans = a * b + c * 2;
+            return { text: `Resuelve: <span class="math-expression">${expr}</span>`, answer: ans, options: generateOptions(ans, 25) };
+        }
+    ];
+    return patterns[randomInt(0, patterns.length - 1)]();
+}
+
+// 2. Fracciones - Suma con diferente denominador
+function generateFractionAddDiff() {
+    let den1 = randomInt(2, 9), den2 = randomInt(2, 9);
+    while (den1 === den2) den2 = randomInt(2, 9);
+    const num1 = randomInt(1, den1 * 2), num2 = randomInt(1, den2 * 2);
+    const lcmVal = lcm(den1, den2);
+    const ansNum = (num1 * (lcmVal / den1)) + (num2 * (lcmVal / den2));
+    const simplified = simplifyFraction(ansNum, lcmVal);
+    
+    return {
+        text: `Suma: ${formatFraction(num1, den1)} + ${formatFraction(num2, den2)}`,
+        answer: `${simplified.num}/${simplified.den}`,
+        options: generateFractionOptions(simplified.num, simplified.den),
+        explanation: `Igualamos denominadores usando el MCM(${den1}, ${den2}) = ${lcmVal}. Convertimos: ${num1}/${den1} = ${num1 * (lcmVal/den1)}/${lcmVal} y ${num2}/${den2} = ${num2 * (lcmVal/den2)}/${lcmVal}. Sumamos: ${ansNum}/${lcmVal} = ${simplified.num}/${simplified.den}.`
+    };
+}
+
+// 3. Fracciones - Resta con diferente denominador
+function generateFractionSubDiff() {
+    let den1 = randomInt(2, 9), den2 = randomInt(2, 9);
+    while (den1 === den2) den2 = randomInt(2, 9);
+    const num1 = randomInt(den1, den1 * 3), num2 = randomInt(1, den2);
+    const lcmVal = lcm(den1, den2);
+    const ansNum = (num1 * (lcmVal / den1)) - (num2 * (lcmVal / den2));
+    const simplified = simplifyFraction(ansNum, lcmVal);
+    
+    return {
+        text: `Resta: ${formatFraction(num1, den1)} - ${formatFraction(num2, den2)}`,
+        answer: `${simplified.num}/${simplified.den}`,
+        options: generateFractionOptions(simplified.num, simplified.den),
+        explanation: `MCM(${den1}, ${den2}) = ${lcmVal}. Restamos: ${ansNum}/${lcmVal} = ${simplified.num}/${simplified.den}.`
+    };
+}
+
+// 4. Fracciones - Multiplicación
+function generateFractionMul() {
+    const num1 = randomInt(1, 8), den1 = randomInt(2, 9);
+    const num2 = randomInt(1, 8), den2 = randomInt(2, 9);
+    const ansNum = num1 * num2, ansDen = den1 * den2;
+    const simplified = simplifyFraction(ansNum, ansDen);
+    
+    return {
+        text: `Multiplica: ${formatFraction(num1, den1)} × ${formatFraction(num2, den2)}`,
+        answer: `${simplified.num}/${simplified.den}`,
+        options: generateFractionOptions(simplified.num, simplified.den),
+        explanation: `Multiplicamos en línea: ${num1}×${num2} = ${ansNum} y ${den1}×${den2} = ${ansDen}. Simplificamos: ${simplified.num}/${simplified.den}.`
+    };
+}
+
+// 5. Fracciones - División
+function generateFractionDiv() {
+    const num1 = randomInt(1, 10), den1 = randomInt(2, 9);
+    const num2 = randomInt(1, 8), den2 = randomInt(2, 9);
+    const ansNum = num1 * den2, ansDen = den1 * num2;
+    const simplified = simplifyFraction(ansNum, ansDen);
+    
+    return {
+        text: `Divide: ${formatFraction(num1, den1)} ÷ ${formatFraction(num2, den2)}`,
+        answer: `${simplified.num}/${simplified.den}`,
+        options: generateFractionOptions(simplified.num, simplified.den),
+        explanation: `Multiplicamos en cruz: ${num1}×${den2} = ${ansNum} y ${den1}×${num2} = ${ansDen}. Simplificamos: ${simplified.num}/${simplified.den}.`
+    };
+}
+
+// 6. Mismo denominador - Suma
+function generateSameDenominatorAdd() {
+    const den = randomInt(2, 12);
+    const num1 = randomInt(1, 10), num2 = randomInt(1, 10);
+    const ansNum = num1 + num2;
+    const simplified = simplifyFraction(ansNum, den);
+    
+    return {
+        text: `Suma fracciones con mismo denominador: ${formatFraction(num1, den)} + ${formatFraction(num2, den)}`,
+        answer: `${simplified.num}/${simplified.den}`,
+        options: generateFractionOptions(simplified.num, simplified.den),
+        explanation: `Mismo denominador: sumamos solo los numeradores: ${num1} + ${num2} = ${ansNum}. Resultado: ${simplified.num}/${simplified.den}.`
+    };
+}
+
+// 7. Mismo denominador - Resta
+function generateSameDenominatorSub() {
+    const den = randomInt(2, 12);
+    const num1 = randomInt(5, 15), num2 = randomInt(1, num1 - 1);
+    const ansNum = num1 - num2;
+    const simplified = simplifyFraction(ansNum, den);
+    
+    return {
+        text: `Resta fracciones con mismo denominador: ${formatFraction(num1, den)} - ${formatFraction(num2, den)}`,
+        answer: `${simplified.num}/${simplified.den}`,
+        options: generateFractionOptions(simplified.num, simplified.den),
+        explanation: `Mismo denominador: restamos numeradores: ${num1} - ${num2} = ${ansNum}. Resultado: ${simplified.num}/${simplified.den}.`
+    };
+}
+
+// 8. Mismo denominador - Multiplicación
+function generateSameDenominatorMul() {
+    const den = randomInt(2, 8);
+    const num1 = randomInt(1, 6), num2 = randomInt(1, 6);
+    const ansNum = num1 * num2, ansDen = den * den;
+    const simplified = simplifyFraction(ansNum, ansDen);
+    
+    return {
+        text: `Multiplica: ${formatFraction(num1, den)} × ${formatFraction(num2, den)}`,
+        answer: `${simplified.num}/${simplified.den}`,
+        options: generateFractionOptions(simplified.num, simplified.den),
+        explanation: `Multiplicamos numeradores: ${num1}×${num2}=${ansNum}. Multiplicamos denominadores: ${den}×${den}=${ansDen}. Simplificamos: ${simplified.num}/${simplified.den}.`
+    };
+}
+
+// 9. Mismo denominador - División
+function generateSameDenominatorDiv() {
+    const den = randomInt(2, 8);
+    const num1 = randomInt(1, 8), num2 = randomInt(1, 6);
+    const ansNum = num1 * den, ansDen = den * num2;
+    const simplified = simplifyFraction(ansNum, ansDen);
+    
+    return {
+        text: `Divide: ${formatFraction(num1, den)} ÷ ${formatFraction(num2, den)}`,
+        answer: `${simplified.num}/${simplified.den}`,
+        options: generateFractionOptions(simplified.num, simplified.den),
+        explanation: `Multiplicamos en cruz: ${num1}×${den}=${ansNum} y ${den}×${num2}=${ansDen}. Simplificamos: ${simplified.num}/${simplified.den}.`
+    };
+}
+
+// 10. Mismo numerador - Suma
+function generateSameNumeratorAdd() {
+    const num = randomInt(1, 6);
+    const den1 = randomInt(2, 8), den2 = randomInt(2, 8);
+    const lcmVal = lcm(den1, den2);
+    const ansNum = num * (lcmVal/den1 + lcmVal/den2);
+    const simplified = simplifyFraction(ansNum, lcmVal);
+    
+    return {
+        text: `Suma fracciones con mismo numerador: ${formatFraction(num, den1)} + ${formatFraction(num, den2)}`,
+        answer: `${simplified.num}/${simplified.den}`,
+        options: generateFractionOptions(simplified.num, simplified.den),
+        explanation: `Igualamos denominadores con MCM(${den1}, ${den2}) = ${lcmVal}. Resultado: ${simplified.num}/${simplified.den}.`
+    };
+}
+
+// 11. Simplificación
+function generateSimplifyQuestion() {
+    const den = randomInt(2, 12);
+    const mult = randomInt(2, 5);
+    const num = randomInt(1, den - 1);
+    const bigNum = num * mult, bigDen = den * mult;
+    
+    return {
+        text: `Simplifica al máximo: ${formatFraction(bigNum, bigDen)}`,
+        answer: `${num}/${den}`,
+        options: generateFractionOptions(num, den),
+        explanation: `Dividimos numerador y denominador entre ${mult}: ${bigNum}÷${mult}=${num}, ${bigDen}÷${mult}=${den}.`
+    };
+}
+
+// 12. Preguntas teóricas
+const theoryQuestions = [
+    {
+        text: "¿Los números naturales son positivos o negativos?",
+        answer: "Positivos",
+        options: ["Positivos", "Negativos", "Cero", "Positivos y negativos"],
+        explanation: "Los números naturales (1, 2, 3, 4...) son todos positivos. No incluyen negativos ni cero."
+    },
+    {
+        text: "¿Qué significa MCD?",
+        answer: "Máximo Común Divisor",
+        options: ["Máximo Común Divisor", "Mínimo Común Denominador", "Múltiplo Común Divisor", "Máximo Común Denominador"],
+        explanation: "MCD = Máximo Común Divisor. Es el número más grande que divide exactamente a dos o más números."
+    },
+    {
+        text: "¿Para qué se usa principalmente el MCD?",
+        answer: "Simplificar fracciones",
+        options: ["Simplificar fracciones", "Sumar fracciones", "Multiplicar fracciones", "Dividir decimales"],
+        explanation: "El MCD sirve para simplificar fracciones dividiendo numerador y denominador entre su MCD."
+    },
+    {
+        text: "¿Qué significa MCM?",
+        answer: "Mínimo Común Múltiplo",
+        options: ["Mínimo Común Múltiplo", "Máximo Común Múltiplo", "Mínimo Común Multiplicador", "Máximo Común Mínimo"],
+        explanation: "MCM = Mínimo Común Múltiplo. Es el número más pequeño que es múltiplo de dos o más números."
+    },
+    {
+        text: "¿Para qué sirve el MCM en fracciones?",
+        answer: "Igualar denominadores para sumar o restar",
+        options: ["Igualar denominadores para sumar o restar", "Simplificar fracciones", "Multiplicar más rápido", "Dividir numeradores"],
+        explanation: "El MCM nos da el denominador común más pequeño para sumar o restar fracciones con diferente denominador."
+    },
+    {
+        text: "¿Cuál es el proceso para sumar fracciones con el MISMO denominador?",
+        answer: "Sumar los numeradores y conservar el denominador",
+        options: ["Sumar los numeradores y conservar el denominador", "Multiplicar numeradores y denominadores", "Igualar los denominadores primero", "Sumar numeradores y denominadores"],
+        explanation: "Cuando los denominadores son iguales, solo sumamos los numeradores y dejamos el mismo denominador."
+    },
+    {
+        text: "¿Cuál es el proceso para restar fracciones con el MISMO denominador?",
+        answer: "Restar los numeradores y conservar el denominador",
+        options: ["Restar los numeradores y conservar el denominador", "Restar numeradores y denominadores", "Multiplicar en cruz", "Invertir la segunda fracción"],
+        explanation: "Igual que en la suma: restamos los numeradores y conservamos el denominador común."
+    },
+    {
+        text: "¿Cuál es el proceso para multiplicar fracciones con el MISMO denominador?",
+        answer: "Multiplicar numeradores entre sí y denominadores entre sí",
+        options: ["Multiplicar numeradores entre sí y denominadores entre sí", "Sumar numeradores y multiplicar denominadores", "Conservar el denominador y multiplicar numeradores", "Invertir la segunda fracción"],
+        explanation: "En multiplicación no necesitamos denominadores iguales. Multiplicamos en línea: num×num y den×den."
+    },
+    {
+        text: "¿Cuál es el proceso para dividir fracciones con el MISMO denominador?",
+        answer: "Multiplicar en cruz (numerador de la primera por denominador de la segunda)",
+        options: ["Multiplicar en cruz (numerador de la primera por denominador de la segunda)", "Dividir numeradores y conservar denominador", "Invertir solo el numerador", "Multiplicar denominadores"],
+        explanation: "Para dividir fracciones multiplicamos en cruz: num1×den2 / den1×num2."
+    },
+    {
+        text: "¿Cuál es el proceso para sumar fracciones con el MISMO numerador pero diferente denominador?",
+        answer: "Igualar los denominadores usando el MCM y luego sumar",
+        options: ["Igualar los denominadores usando el MCM y luego sumar", "Sumar los denominadores", "Conservar el numerador y sumar denominadores", "Multiplicar numeradores"],
+        explanation: "Con mismo numerador pero diferente denominador, necesitamos el MCM para igualar denominadores antes de sumar."
+    }
+];
+
+// ==================== GENERADORES DE OPCIONES ====================
+
+function generateOptions(correct, range) {
+    let opts = new Set([correct]);
+    while (opts.size < 4) {
+        const offset = randomInt(-range, range);
+        if (offset !== 0) opts.add(correct + offset);
+    }
+    return shuffleArray([...opts]).map(o => o.toString());
+}
+
+function generateFractionOptions(num, den) {
+    const opts = new Set([`${num}/${den}`]);
+    const variations = [
+        [num + 1, den], [num, den + 1], [num + 1, den + 1],
+        [num * 2, den * 2], [num - 1, den], [num, den - 1],
+        [num + 2, den], [num, den + 2]
+    ];
+    for (let [n, d] of variations) {
+        if (n > 0 && d > 0 && opts.size < 4) {
+            const simp = simplifyFraction(n, d);
+            opts.add(`${simp.num}/${simp.den}`);
+        }
+    }
+    return shuffleArray([...opts]);
+}
+
+// ==================== LÓGICA DEL EXAMEN ====================
+
+let currentExam = [];
+let currentQuestion = 0;
+let score = 0;
+let lastExamType = 'full';
+
+function generateQuestionBank(type) {
+    const bank = [];
+    
+    // Siempre agregamos teoría mezclada (excepto en modos puros)
+    const addTheory = (count) => {
+        const shuffled = shuffleArray(theoryQuestions);
+        for (let i = 0; i < Math.min(count, shuffled.length); i++) {
+            bank.push({ ...shuffled[i], type: 'theory', topic: '📚 Teoría' });
+        }
+    };
+    
+    // Generadores de práctica
+    const generators = [
+        () => ({ ...generateFractionAddDiff(), type: 'practice', topic: '➕ Suma de Fracciones' }),
+        () => ({ ...generateFractionSubDiff(), type: 'practice', topic: '➖ Resta de Fracciones' }),
+        () => ({ ...generateFractionMul(), type: 'practice', topic: '✖️ Multiplicación' }),
+        () => ({ ...generateFractionDiv(), type: 'practice', topic: '➗ División' }),
+        () => ({ ...generateSameDenominatorAdd(), type: 'practice', topic: '📝 Mismo Denominador' }),
+        () => ({ ...generateSameDenominatorSub(), type: 'practice', topic: '📝 Mismo Denominador' }),
+        () => ({ ...generateSameDenominatorMul(), type: 'practice', topic: '📝 Mismo Denominador' }),
+        () => ({ ...generateSameDenominatorDiv(), type: 'practice', topic: '📝 Mismo Denominador' }),
+        () => ({ ...generateSameNumeratorAdd(), type: 'practice', topic: '📝 Mismo Numerador' }),
+        () => ({ ...generateSimplifyQuestion(), type: 'practice', topic: '✂️ Simplificación' }),
+        () => ({ ...generateHierarchyQuestion(), type: 'practice', topic: '🧮 Jerarquía' })
+    ];
+    
+    if (type === 'full') {
+        addTheory(5);
+        while (bank.length < 20) {
+            const gen = generators[randomInt(0, generators.length - 1)];
+            bank.push(gen());
+        }
+    } else if (type === 'quick') {
+        addTheory(3);
+        while (bank.length < 10) {
+            const gen = generators[randomInt(0, generators.length - 1)];
+            bank.push(gen());
+        }
+    } else if (type === 'fractions') {
+        const fracGens = generators.filter((_, i) => i < 9); // Solo fracciones
+        while (bank.length < 15) {
+            const gen = fracGens[randomInt(0, fracGens.length - 1)];
+            bank.push(gen());
+        }
+    } else if (type === 'theory') {
+        addTheory(10);
+    } else if (type === 'simplify') {
+        while (bank.length < 12) {
+            bank.push({ ...generateSimplifyQuestion(), type: 'practice', topic: '✂️ Simplificación' });
+        }
+    } else if (type === 'hierarchy') {
+        while (bank.length < 12) {
+            bank.push({ ...generateHierarchyQuestion(), type: 'practice', topic: '🧮 Jerarquía' });
+        }
+    }
+    
+    return shuffleArray(bank);
+}
+
+function startExam(type) {
+    lastExamType = type;
+    currentExam = generateQuestionBank(type);
+    currentQuestion = 0;
+    score = 0;
+    
+    document.getElementById('screen-home').classList.add('hidden');
+    document.getElementById('screen-results').classList.add('hidden');
+    document.getElementById('screen-exam').classList.remove('hidden');
+    
+    showQuestion();
+}
+
+function showQuestion() {
+    const q = currentExam[currentQuestion];
+    const total = currentExam.length;
+    
+    document.getElementById('question-counter').textContent = `Pregunta ${currentQuestion + 1}/${total}`;
+    document.getElementById('score-display').textContent = `⭐ ${score}`;
+    document.getElementById('progress-bar').style.width = `${(currentQuestion / total) * 100}%`;
+    document.getElementById('topic-tag').textContent = q.topic;
+    document.getElementById('question-text').innerHTML = q.text;
+    document.getElementById('feedback').className = 'feedback';
+    document.getElementById('feedback').style.display = 'none';
+    document.getElementById('next-btn').classList.add('hidden');
+    
+    const optsContainer = document.getElementById('options-container');
+    const inputContainer = document.getElementById('input-container');
+    
+    // Resetear input
+    document.getElementById('text-answer').value = '';
+    
+    if (q.options) {
+        optsContainer.classList.remove('hidden');
+        inputContainer.classList.add('hidden');
+        optsContainer.innerHTML = '';
+        
+        q.options.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerHTML = opt;
+            btn.onclick = () => selectOption(btn, opt, q.answer, q.explanation);
+            optsContainer.appendChild(btn);
+        });
+    } else {
+        // Para jerarquía de operaciones (respuesta numérica)
+        optsContainer.classList.add('hidden');
+        inputContainer.classList.remove('hidden');
+        document.getElementById('text-answer').focus();
+    }
+}
+
+function selectOption(btn, selected, correct, explanation) {
+    const allBtns = document.querySelectorAll('.option-btn');
+    allBtns.forEach(b => b.classList.add('disabled'));
+    
+    const feedback = document.getElementById('feedback');
+    const isCorrect = selected === correct;
+    
+    if (isCorrect) {
+        btn.classList.add('correct');
+        feedback.className = 'feedback correct';
+        feedback.innerHTML = `✅ ¡Correcto! ${explanation || ''}`;
+        score++;
+    } else {
+        btn.classList.add('wrong');
+        // Marcar la correcta
+        allBtns.forEach(b => {
+            if (b.innerHTML === correct) b.classList.add('correct');
+        });
+        feedback.className = 'feedback wrong';
+        feedback.innerHTML = `❌ Incorrecto. La respuesta correcta es: <strong>${correct}</strong>.<<br>${explanation || ''}`;
+    }
+    
+    document.getElementById('score-display').textContent = `⭐ ${score}`;
+    document.getElementById('next-btn').classList.remove('hidden');
+}
+
+function checkTextAnswer() {
+    const q = currentExam[currentQuestion];
+    const input = document.getElementById('text-answer');
+    const val = input.value.trim();
+    const correct = q.answer.toString();
+    const feedback = document.getElementById('feedback');
+    
+    if (!val) return;
+    
+    const isCorrect = val === correct;
+    
+    if (isCorrect) {
+        feedback.className = 'feedback correct';
+        feedback.innerHTML = `✅ ¡Correcto!`;
+        score++;
+    } else {
+        feedback.className = 'feedback wrong';
+        feedback.innerHTML = `❌ Incorrecto. La respuesta correcta es: <strong>${correct}</strong>.`;
+    }
+    
+    document.getElementById('score-display').textContent = `⭐ ${score}`;
+    document.getElementById('next-btn').classList.remove('hidden');
+    input.disabled = true;
+}
+
+function nextQuestion() {
+    currentQuestion++;
+    if (currentQuestion >= currentExam.length) {
+        showResults();
+    } else {
+        showQuestion();
+    }
+}
+
+function showResults() {
+    document.getElementById('screen-exam').classList.add('hidden');
+    document.getElementById('screen-results').classList.remove('hidden');
+    
+    const total = currentExam.length;
+    const percentage = Math.round((score / total) * 100);
+    
+    document.getElementById('final-score').textContent = `${score}/${total}`;
+    
+    let msg = '';
+    if (percentage >= 90) msg = '🏆 ¡Excelente! ¡Dominas el tema!';
+    else if (percentage >= 70) msg = '👍 ¡Muy bien! Sigue practicando.';
+    else if (percentage >= 50) msg = '💪 ¡Vas avanzando! Practica un poco más.';
+    else msg = '📚 No te rindas. ¡Cada intento te hace mejor!';
+    
+    document.getElementById('result-message').textContent = msg;
+    document.getElementById('result-details').textContent = `Acertaste el ${percentage}% del examen. Recuerda: cada vez que haces un examen, las preguntas son diferentes.`;
+}
+
+function goHome() {
+    document.getElementById('screen-results').classList.add('hidden');
+    document.getElementById('screen-exam').classList.add('hidden');
+    document.getElementById('screen-home').classList.remove('hidden');
+}
+
+// Permitir Enter en input de texto
+document.getElementById('text-answer').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        if (document.getElementById('next-btn').classList.contains('hidden')) {
+            checkTextAnswer();
+        } else {
+            nextQuestion();
+        }
+    }
+});
+</script>
+
+</body>
+</html>
